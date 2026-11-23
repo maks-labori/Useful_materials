@@ -14,6 +14,7 @@
 * [35. Search Insert Position](#35-search-insert-position)
 * [58. Length of Last Word](#58-length-of-last-word)
 * [66. Plus One](#66-plus-one)
+* [67. Add Binary](#67-add-binary)
 * [121. Best Time to Buy and Sell Stock](#121-best-time-to-buy-and-sell-stock)
 * [141. Linked List Cycle](#141-linked-list-cycle)
 * [206. Reverse Linked List](#206-reverse-linked-list)
@@ -24,7 +25,6 @@
 
 ## 1768. Merge Strings Alternately
 
-### условие : 
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -83,7 +83,6 @@ zip(word1,word2) #склеиввает поочередно 2 объекта с 
 
 ## 1071. Greatest Common Divisor of Strings
 
-### условие:
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -137,7 +136,6 @@ gcd(num,num2) #возврашает Наибольший Общий Делите
 ```
 ## 344. Reverse String
 
-### условие:
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -176,8 +174,6 @@ s[:] = s[::-1] #аналог
 ```
 
 ## 1. Two Sum
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -237,8 +233,6 @@ for i, num in enumerate(nums):
 
 ## 9. Palindrome Number
 
-### условие:
-
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -259,8 +253,6 @@ class Solution:
 ```
 
 ## 13. Roman to Integer
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -314,7 +306,7 @@ class Solution:
 ```
 ## 14. Longest Common Prefix
 
-### условие:
+
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -368,8 +360,6 @@ string.find(prefix) ## аналог prefix in string,только возвращ
 
 ## 20. Valid Parentheses
 
-### условие:
-
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -418,8 +408,6 @@ Output: false
 ```
 
 ## 21. Merge Two Sorted Lists
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -471,8 +459,6 @@ from typing import Optional # обертка для списков с доп п�
 ```
 
 ## 26. Remove Duplicates from Sorted Array
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -537,7 +523,7 @@ dudl = set() / dubl = {1,2,3} - создание множеств
 
  ## 27. Remove Element
 
- ### условие:
+ 
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -588,8 +574,6 @@ class Solution:
 
 ## 121. Best Time to Buy and Sell Stock
 
-### условие:
-
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -619,8 +603,6 @@ class Solution:
 ```
 
 ## 141. Linked List Cycle
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -673,8 +655,6 @@ class Solution:
 ```
 
 ## 206. Reverse Linked List
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -733,8 +713,6 @@ class Solution:
 
 ## 28. Find the Index of the First Occurrence in a String
 
-### условие:
-
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -776,8 +754,6 @@ class Solution:
 ```
 
 ## 35. Search Insert Position
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -831,8 +807,6 @@ class Solution:
 
 ## 58. Length of Last Word
 
-### условие:
-
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -874,8 +848,6 @@ class Solution:
 ```
 
 ## 66. Plus One
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -929,8 +901,6 @@ class Solution:
 ```diff
 ! middle lvl
 ```
-
-### условие:
 
 <details>
 <summary><b>развернуть</b></summary>
@@ -1022,3 +992,70 @@ class Solution:
             carry //=10
         return dummy.next
 ```
+
+## 67. Add Binary
+
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 67](https://leetcode.com/problems/add-binary/description/)
+</details>
+
+**Example 1**:
+Input: a = "11", b = "1"
+Output: "100"
+
+**Example 2**:
+Input: a = "1010", b = "1011"
+Output: "10101"
+
+### решение
+```c++
+class Solution {
+public:
+    string addBinary(string a, string b) {
+        int sizea = a.length()-1;
+        int sizeb = b.length()-1;
+        string res = "";
+        int ost = 0;
+        while(sizea >= 0 || sizeb >= 0 || ost == 1){
+            if(sizea >= 0){
+                ost += a[sizea--]-'0';
+            }
+            if(sizeb >= 0){
+                ost += b[sizeb--]-'0';
+            }
+            res += (ost%2) + '0';
+            ost = ost/2;
+        }
+        reverse(begin(res),end(res));
+        return res;
+    }
+};
+
+```
+
+### решение на питоне
+```python
+class Solution:
+  def addBinary(self, a: str, b: str) -> str:
+    s = []
+    carry = 0
+    i = len(a) - 1
+    j = len(b) - 1
+
+    while i >= 0 or j >= 0 or carry:
+      if i >= 0:
+        carry += int(a[i])
+        i -= 1
+      if j >= 0:
+        carry += int(b[j])
+        j -= 1
+      s.append(str(carry % 2))
+      carry //= 2
+
+    return ''.join(reversed(s))
+```
+
+
+
