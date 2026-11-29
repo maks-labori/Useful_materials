@@ -15,6 +15,7 @@
 * [58. Length of Last Word](#58-length-of-last-word)
 * [66. Plus One](#66-plus-one)
 * [67. Add Binary](#67-add-binary)
+* [69. Sqrt(x)](#69-sqrtx)
 * [121. Best Time to Buy and Sell Stock](#121-best-time-to-buy-and-sell-stock)
 * [141. Linked List Cycle](#141-linked-list-cycle)
 * [206. Reverse Linked List](#206-reverse-linked-list)
@@ -24,14 +25,15 @@
 
 
 ## 1768. Merge Strings Alternately
-
+```yaml
+Задача : Вернуть строку,чередуя символы из строк
+Решение : Проходимся до длины наименьший записывая
+символы поочереди,а потом дозаписываем оставшуюся
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 1768](https://leetcode.com/problems/merge-strings-alternately/description/)
-</details>
-
-
 
 **Example 1**:
 Input: word1 = "abc", word2 = "pqr"
@@ -80,15 +82,18 @@ zip(word1,word2) #склеиввает поочередно 2 объекта с 
 ```python
 "".join(lst) #склеивает все элементы lst и раздеяет символом в кавычках(в примере пустота)
 ```
+</details>
 
 ## 1071. Greatest Common Divisor of Strings
-
+```yaml
+Задача : Вернуть максимальную подстроку из которой состоят входные строки
+Решение : Если строки одинаковы в обе стороны,то 
+максимальный общий кирпичик - НОД длин строк
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 1071](https://leetcode.com/problems/greatest-common-divisor-of-strings/description/)
-</details>
-
 
 **Example 1**:
 Input: str1 = "ABCABC", str2 = "ABC"
@@ -134,13 +139,40 @@ class Solution:
 ```python
 gcd(num,num2) #возврашает Наибольший Общий Делитель двух чисел 
 ```
-## 344. Reverse String
 
+### решение на с++
+```c++
+class Solution {
+public:
+    string gcdOfStrings(string str1, string str2) {
+        if (str1 + str2 != str2 + str1) {
+            return "";
+        }
+        auto gcd = [](int len1, int len2) {
+            while (len2 != 0) {
+                int temp = len1 % len2;
+                len1 = len2;
+                len2 = temp;
+            }
+            return len1;
+        };
+        int lenGCD = gcd(str1.length(), str2.length());
+        return str1.substr(0, lenGCD);        
+    }
+};
+```
+
+</details>
+
+## 344. Reverse String
+```yaml
+Задача : Вернуть перевернутую строку
+Решение : втсроенные функции,что python,что с++
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 344](https://leetcode.com/problems/reverse-string/description/)
-</details>
 
 **Example 1**:
 Input: s = ["h","e","l","l","o"]
@@ -172,14 +204,17 @@ class Solution:
 s.reverse() #переворачивает массив
 s[:] = s[::-1] #аналог
 ```
+</details>
 
 ## 1. Two Sum
-
+```yaml
+Задача : Найти пару чисел,которая в сумме даст target
+Решение : Вычесть из target элемент массива и искать разность
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 1](https://leetcode.com/problems/two-sum/description/)
-</details>
 
 **Example 1**:
 Input: nums = [2,7,11,15], target = 9
@@ -230,14 +265,17 @@ enumerate(lst) #разбитие на индекс и значение, прим
 for i, num in enumerate(nums):
     print(f"index:{i},value:{num}")
 ```
+</details>
 
 ## 9. Palindrome Number
-
+```yaml
+Задача : Проверить является ли число полиномом(одинаково с обоих сторон)
+Решение : Перевести в строку и сравнить 
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 9](https://leetcode.com/problems/palindrome-number/description/)
-</details>
 
 **Example 1**:
 Input: x = 121
@@ -251,14 +289,18 @@ class Solution:
         string = str(x)
         return (string == string[::-1])
 ```
+</details>
 
 ## 13. Roman to Integer
-
+```yaml
+Задача : Вернуть римское число по обычному
+Решение : Если число пограничное(9/90...),то 
+пишем более ранний символ,иначе обычный по разряду
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 13](https://leetcode.com/problems/roman-to-integer/description/)
-</details>
 
 **Example 1**:
 Input: s = "III"
@@ -304,15 +346,18 @@ class Solution:
         cnt-=(s.count("IX")*2)
         return cnt
 ```
+</details>
+
 ## 14. Longest Common Prefix
-
-
-
+```yaml
+Задача : Вернуть наибольший общий префикс
+Решение : Берем первый элемент и проходимся 
+по списку обрезая его на разное кол-во символом
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 14](https://leetcode.com/problems/longest-common-prefix/description/)
-</details>
 
 **Example 1**:
 Input: strs = ["flower","flow","flight"]
@@ -357,14 +402,17 @@ print(string[:-1]) #1234
 
 string.find(prefix) ## аналог prefix in string,только возвращает не bool,а индекс начала вхождения
 ```
+</details>
 
 ## 20. Valid Parentheses
-
+```yaml
+Задача : Проверить валидность расстановки скобок
+Решение : Кладем в стэк,если нашлась пара - берем из него
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 20](https://leetcode.com/problems/valid-parentheses/description/)
-</details>
 
 **Example 1**:
 Input: s = "()"
@@ -406,14 +454,17 @@ Output: false
         return not stack
 #кладем в stack скобки и убиваем парные,то есть там максиумум одновременно 3 разных вида скобок,которые при появлении правых половинок удаляются
 ```
+</details>
 
 ## 21. Merge Two Sorted Lists
-
+```yaml
+Задача : Объединить два связных списка по возрастанию значений
+Решение : Два указателя,где значение меньше - пишем и двигаем
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 21](https://leetcode.com/problems/merge-two-sorted-lists/description/)
-</details>
 
 **Example 1**:
 Input: list1 = [1,2,4], list2 = [1,3,4]
@@ -457,15 +508,18 @@ from typing import Optional # обертка для списков с доп п�
 
 также в данном примере приведен паттерн решение dum - дополнительный узел
 ```
+</details>
 
 ## 26. Remove Duplicates from Sorted Array
-
+```yaml
+Задача : Удалить дубликаты из списка in place в отсортированном списке
+Решение : Два указателя,один на голову уникальных элементов,второй на все поочереди
+Если равны - двигаем второй,иначе первый
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/)
-</details>
-
 
 **Example 1**:
 Input: nums = [1,1,2]
@@ -520,16 +574,17 @@ dudl = set() / dubl = {1,2,3} - создание множеств
 
  nums[:] - дубликат,также можно .copy()
  ```
+</details>
 
- ## 27. Remove Element
-
- 
-
+## 27. Remove Element
+```yaml
+Задача : Удалить все value из списка
+Решение : Два указателя(см 26),но теперь голова не value элементов
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 27](https://leetcode.com/problems/remove-element/description/)
-</details>
 
 **Example 1**:
 Input: nums = [3,2,2,3], val = 3
@@ -571,14 +626,20 @@ class Solution:
         
         return k
 ```
+</details>
+
 
 ## 121. Best Time to Buy and Sell Stock
-
+```yaml
+Задача : Вернуть максимальный профит от покупки и продажи,
+где i индекс - стоимость в i день
+Решение : Предпоолагаем поокупку в 1 день,смотрим макс прибыль
+при продаже в любой другой и так для каждого следующего
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 121](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/)
-</details>
 
 **Example 1**:
 Input: prices = [7,1,5,3,6,4]
@@ -601,14 +662,18 @@ class Solution:
             cost = max(cost,i - buy)
         return cost
 ```
+</details>
 
 ## 141. Linked List Cycle
-
+```yaml
+Задача : Определить есть ли цикл в связном списке
+Решение : Два указателя,один бежит на 1,второй на 2,
+если встречаются - цикл,иначе дойдут до конца
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 141](https://leetcode.com/problems/linked-list-cycle/description/)
-</details>
 
 **Example 1**:
 Input: head = [3,2,0,-4], pos = 1
@@ -653,14 +718,18 @@ class Solution:
 #множество со связными элементами - хэш таблица
 #если следующий уже был в таблице,значит цикл - всё просто
 ```
+</details>
 
 ## 206. Reverse Linked List
-
+```yaml
+Задача : Перевернуть связный список
+Решение : Три указателя на последовательные элементы,второй теперь указывает на первый,
+а первый на нулевой,после чего передвигаем 1 и 2 к третьему
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 206](https://leetcode.com/problems/reverse-linked-list/description/)
-</details>
 
 **Example 1**:
 Input: head = [1,2,3,4,5]
@@ -710,14 +779,17 @@ class Solution:
 #prev slow fast
 #None   0    1       направляем slow в prev
 ```
+</details>
 
 ## 28. Find the Index of the First Occurrence in a String
-
+```yaml
+Задача : Найти индекс первого вхождения строки
+Решение : Ищем строку,нашли - вычитаем ее длину из ответа
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 28](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/description/)
-</details>
 
 **Example 1**:
 Input: haystack = "sadbutsad", needle = "sad"
@@ -752,14 +824,18 @@ class Solution:
                 return i
         return -1
 ```
+</details>
 
 ## 35. Search Insert Position
-
+```yaml
+Задача : Найти на какой позиции стоит или стоял бы
+элемент в отсортированном списке
+Решение : Бинарный поиск
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 35](https://leetcode.com/problems/search-insert-position/description/)
-</details>
 
 **Example 1**:
 Input: nums = [1,3,5,6], target = 5
@@ -804,14 +880,18 @@ class Solution:
                 end = mid - 1
         return mid + 1 if target > nums[mid] else mid
 ```
+</details>
+
 
 ## 58. Length of Last Word
-
+```yaml
+Задача : Найти длину последнего слова в строке с пробелами
+Решение : идем с конца,начало встретили букву,конец - встретили пробел 
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 58](https://leetcode.com/problems/length-of-last-word/description/)
-</details>
 
 **Example 1**:
 Input: s = "Hello World"
@@ -846,14 +926,17 @@ class Solution:
             return 0
         return len(words[-1])
 ```
+</details>
 
 ## 66. Plus One
-
+```yaml
+Задача : В списке записано число по цифре,прибавить 1 к нему in place
+Решение : Идем с конца,(0-8) - +1,если 9,то 0 и переносим разряд
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 66](https://leetcode.com/problems/plus-one/description/)
-</details>
 
 **Example 1**:
 Input: digits = [1,2,3]
@@ -896,8 +979,13 @@ class Solution:
             digits = [1] + digits
         return digits
 ```
+</details>
 
 ## 2. Add Two Numbers 
+```yaml
+Задача : Сложить два связных списка как числа в новый связный список
+Решение : Складываем как столбиком,переносим разряды
+```
 ```diff
 ! middle lvl
 ```
@@ -906,7 +994,6 @@ class Solution:
 <summary><b>развернуть</b></summary>
 
 [Задача 2](https://leetcode.com/problems/add-two-numbers/description/)
-</details>
 
 **Example 1**:
 Input: l1 = [2,4,3], l2 = [5,6,4]
@@ -992,14 +1079,18 @@ class Solution:
             carry //=10
         return dummy.next
 ```
+</details>
 
 ## 67. Add Binary
-
+```yaml
+Задача : Сложить бинарный числа
+Решение : Правило обычного столбика,только в двоичной 
+1+1 - перенос разряда и пишем 0
+```
 <details>
 <summary><b>развернуть</b></summary>
 
 [Задача 67](https://leetcode.com/problems/add-binary/description/)
-</details>
 
 **Example 1**:
 Input: a = "11", b = "1"
@@ -1056,6 +1147,68 @@ class Solution:
 
     return ''.join(reversed(s))
 ```
+</details>
 
 
+## 69. Sqrt(x)
+```yaml
+Задача : Найти корень числа с окрулением вниз до целого
+Решение : Бинарный поиск корня
+```
+<details>
+<summary><b>развернуть</b></summary>
 
+[Задача 69](https://leetcode.com/problems/sqrtx/description/)
+
+**Example 1**:
+Input: x = 4
+Output: 2
+
+**Example 2**:
+Input: x = 8
+Output: 2
+
+
+### решение
+```c++
+class Solution {
+public:
+    int mySqrt(int x) {
+        if(x == 0 || x == 1){return x;}
+        int start = 2,end = x;
+        long long mid;
+
+        while(start <= end){
+            mid = start + (end - start) / 2;
+            if(mid*mid == x){return mid;}
+            if(mid*mid < x){start = mid+1;continue;}
+            else if(mid*mid > x){end = mid -1;}
+        }
+        return end;
+    }
+};
+```
+
+### решение на питоне
+```python
+class Solution(object):
+    def mySqrt(self, x):
+        if x < 2:
+            return x
+        
+        left, right = 1, x // 2
+        
+        while left <= right:
+            mid = (left + right) // 2
+            square = mid * mid
+            
+            if square == x:
+                return mid
+            elif square < x:
+                left = mid + 1
+            else:
+                right = mid - 1
+        
+        return right 
+```
+</details>
