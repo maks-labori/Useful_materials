@@ -16,6 +16,9 @@
 * [66. Plus One](#66-plus-one)
 * [67. Add Binary](#67-add-binary)
 * [69. Sqrt(x)](#69-sqrtx)
+* [70. Climbing Stairs](#70-climbing-stairs)
+* [83. Remove Duplicates from Sorted List](#83-remove-duplicates-from-sorted-list)
+* [88. Merge Sorted Array](#88-merge-sorted-array)
 * [121. Best Time to Buy and Sell Stock](#121-best-time-to-buy-and-sell-stock)
 * [141. Linked List Cycle](#141-linked-list-cycle)
 * [206. Reverse Linked List](#206-reverse-linked-list)
@@ -27,7 +30,7 @@
 ## 1768. Merge Strings Alternately
 ```yaml
 Задача : Вернуть строку,чередуя символы из строк
-Решение : Проходимся до длины наименьший записывая символы поочереди,а потом дозаписываем оставшуюся
+Решение : Проходимся до длины наименьший записывая символы поочереди,а потом оставшуюся
 ```
 <details>
 <summary><b>развернуть</b></summary>
@@ -1203,5 +1206,141 @@ class Solution(object):
                 right = mid - 1
         
         return right 
+```
+</details>
+
+## 70. Climbing Stairs
+```yaml
+Задача : Дано ко-во ступеней лестницы,можно делать 1 или 2 шага за раз,
+каким кол-вом способов можно пройти по ней
+Решение : простое динамическое программирование
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 70](https://leetcode.com/problems/climbing-stairs/description/)
+
+**Example 1**:
+Input: n = 2
+Output: 2
+Explanation: There are two ways to climb to the top.
+1. 1 step + 1 step
+2. 2 steps
+
+
+### решение(мое,хорошое,но вектор лишний)
+```c++
+class Solution {
+public:
+    int climbStairs(int n) {
+        if(n <= 2){return n;}
+        vector<int> dp(n);
+        dp[0] = 1;dp[1] = 2;
+        for(int i = 2;i<n;++i){
+            dp[i] = dp[i-1] + dp[i-2];
+        }
+        return dp[n-1];
+    }
+};
+```
+
+### идеальное решение без лишней памяти
+```c++
+class Solution {
+public:
+    int climbStairs(int n) {
+        if(n <= 2){return n;}
+        int prev_prev =  1,prev = 2;
+        int cur = 2;
+        for(int i = 2;i<n;++i){
+            cur = prev + prev_prev;
+            prev_prev = prev;
+            prev = cur;
+        }
+        return cur;
+    }
+};
+```
+</details>
+
+## 83. Remove Duplicates from Sorted List
+```yaml
+Задача : Убрать повторы из отсортированного связного списка
+Решение : два указателя,медленный и быстрый,как в задаче с массивами
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 83](https://leetcode.com/problems/remove-duplicates-from-sorted-list/description/)
+
+**Example 1**:
+Input: head = [1,1,2]
+Output: [1,2]
+
+
+### решение(мое,хорошое)
+```c++
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+        if(!head){return head;}
+        if(!head->next){return head;}
+        ListNode* res = head;
+        ListNode* slow = head;
+        ListNode* fast = head->next;
+        while(fast != nullptr){
+            if(fast->val != slow->val){
+                slow = slow->next;
+                slow->val = fast->val;
+            }
+            else{fast = fast->next;}
+        }
+        slow->next = nullptr;
+        return res;
+    }
+};
+```
+</details>
+
+## 88. Merge Sorted Array
+```yaml
+Задача : Слить два отсортированных списка в один
+Решение : два указателя,по одному на список
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 88](https://leetcode.com/problems/merge-sorted-array/description/)
+
+**Example 1**:
+Input: nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3
+Output: [1,2,2,3,5,6]
+уточнение - nums1 специально m+n места для merge
+
+
+### решение(мое,короткое,но сложность (m+n)log(m+n) )
+```c++
+class Solution {
+public:
+    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+        for(int i = 0;i<n;++i){nums1[m+i] = nums2[i];}
+        sort(nums1.begin(),nums1.end());
+    }
+};
+```
+### решение(не совсем мое,подсмотрел,но сложность (m+n))
+```c++
+class Solution {
+public:
+    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+        while(m > 0 && n > 0){
+            if(nums1[m-1] < nums2[n-1]){nums1[m+n-1] = nums2[n-1];n--;}
+            else{nums1[m+n-1] = nums1[m-1];m--;}
+        }
+        while(n > 0){
+            nums1[n-1] = nums2[n-1];n--;
+        }        
+    }
+};
 ```
 </details>
