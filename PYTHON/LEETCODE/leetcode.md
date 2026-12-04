@@ -12,6 +12,7 @@
 * [27. Remove Element](#27-remove-element)
 * [28. Find the Index of the First Occurrence in a String](#28-find-the-index-of-the-first-occurrence-in-a-string)
 * [35. Search Insert Position](#35-search-insert-position)
+* [49. Group Anagrams](#49-group-anagrams)
 * [58. Length of Last Word](#58-length-of-last-word)
 * [66. Plus One](#66-plus-one)
 * [67. Add Binary](#67-add-binary)
@@ -23,6 +24,7 @@
 * [141. Linked List Cycle](#141-linked-list-cycle)
 * [206. Reverse Linked List](#206-reverse-linked-list)
 * [217. Contains Duplicate](#217-contains-duplicate)
+* [242. Valid Anagram](#242-valid-anagram)
 * [344. Reverse String](#344-reverse-string)
 * [485. Max Consecutive Ones](#485-max-consecutive-ones)
 * [1071. Greatest Common Divisor of Strings](#1071-greatest-common-divisor-of-strings)
@@ -1087,6 +1089,9 @@ class Solution:
 Задача : Сложить двоичные числа
 Решение : Правило обычного столбика,только в двоичной, 1+1 - перенос разряда и пишем 0
 ```
+```diff
+! middle lvl
+```
 <details>
 <summary><b>развернуть</b></summary>
 
@@ -1468,7 +1473,7 @@ public:
 <details>
 <summary><b>развернуть</b></summary>
 
-[Задача 1929](https://leetcode.com/problems/concatenation-of-array/description//)
+[Задача 1929](https://leetcode.com/problems/concatenation-of-array/description/)
 
 **Example 1**:
 Input: nums = [1,2,1]
@@ -1484,6 +1489,102 @@ public:
         for(int i = 0;i<size;++i){
             res[i] = nums[i];
             res[i+size] = nums[i];
+        }
+        return res;
+    }
+};
+```
+</details>
+
+## 242. Valid Anagram
+```yaml
+Задача : Проверить,являются ли строки анаграммами
+Решение : создаем массив,где индекс - номер буквы
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 242](https://leetcode.com/problems/valid-anagram/description/)
+
+**Example 1**:
+Input: s = "anagram", t = "nagaram"
+Output: true
+
+### решение(мое гениальное решение за n)
+```c++
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        int len = s.length();
+        if(s.length() != t.length()){return false;}
+        vector<int> res(128);
+        for(int i = 0;i<len;++i){
+            res[s[i] - 'a']++;
+        }
+        for(int i = 0;i<len;++i){
+            if(res[t[i] - 'a'] == 0){return false;}
+            else{
+                res[t[i] - 'a']--;
+            }
+        }
+        return true;
+    }
+};
+```
+</details>
+
+## 49. Group Anagrams
+```yaml
+Задача : Дается массив строк,нужно разбить на массивы по признаку анаграм
+Решение : анаграмы в сортированном виде это одни и те же строки,
+поэтому обращение к хеш-таблице по этому ключу одинаково 
+```
+```diff
+! middle lvl
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 49](https://leetcode.com/problems/group-anagrams/description/)
+
+**Example 1**:
+Input: strs = ["eat","tea","tan","ate","nat","bat"]
+Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+### решение(не мое,подсмотрел это гениальное решение)
+```c++
+class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        unordered_map<string,vector<string>> map;
+        for(auto& it : strs){
+            string key = it;
+            sort(key.begin(),key.end());
+            map[key].push_back(it);
+        }
+        vector<vector<string>> res;
+        for(auto& elem :map){
+            res.push_back(elem.second);
+        }
+        return res;
+    }
+};
+```
+### решение(мое,рабочее,но по сложности n^2 многовато,не проходит)
+```c++
+class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        int len = strs.size();
+        bool flag;
+        vector<vector<string>> res;
+        for(int i = len-1;i >=0;--i){
+            flag = true;
+            int size = res.size();
+            for(int j = 0;j<size;++j){
+                if(isAnagram(res[j][0],strs[i])){res[j].push_back(strs[i]);flag = false;break;}
+            }
+            if(flag){res.push_back({strs[i]});}
         }
         return res;
     }
