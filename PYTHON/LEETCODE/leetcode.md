@@ -22,9 +22,13 @@
 * [121. Best Time to Buy and Sell Stock](#121-best-time-to-buy-and-sell-stock)
 * [141. Linked List Cycle](#141-linked-list-cycle)
 * [206. Reverse Linked List](#206-reverse-linked-list)
+* [217. Contains Duplicate](#217-contains-duplicate)
 * [344. Reverse String](#344-reverse-string)
+* [485. Max Consecutive Ones](#485-max-consecutive-ones)
 * [1071. Greatest Common Divisor of Strings](#1071-greatest-common-divisor-of-strings)
+* [1299. Replace Elements with Greatest Element on Right Side](#1299-replace-elements-with-greatest-element-on-right-side)
 * [1768. Merge Strings Alternately](#1768-merge-strings-alternately)
+* [1929. Concatenation of Array](#1929-concatenation-of-array)
 
 
 ## 1768. Merge Strings Alternately
@@ -1340,6 +1344,148 @@ public:
         while(n > 0){
             nums1[n-1] = nums2[n-1];n--;
         }        
+    }
+};
+```
+</details>
+
+## 485. Max Consecutive Ones
+```yaml
+Задача : Найти макс последовательность из единиц
+Решение : базовый прозод с обнулением счетчика
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 485](https://leetcode.com/problems/max-consecutive-ones/description/)
+
+**Example 1**:
+Input: nums = [1,1,0,1,1,1]
+Output: 3
+
+**Example 2**:
+Input: nums = [1,0,1,1,0,1]
+Output: 2
+
+### решение(мое,оно же идеально за n )
+```c++
+class Solution {
+public:
+    int findMaxConsecutiveOnes(vector<int>& nums) {
+        int count = 0;
+        int max = 0;
+        int size = nums.size();
+        for(int i = 0;i < size;++i){
+            if(nums[i] == 1){count++;}
+            else{
+                max = (count > max) ? count : max;
+                count = 0;
+            }
+        }
+        max = (count > max) ? count : max;
+        return max;
+    }
+};
+```
+</details>
+
+## 217. Contains Duplicate
+```yaml
+Задача : Сказать есть ли в массиве повторы чисел
+Решение : Сортировка и линейный проход 
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 217](https://leetcode.com/problems/contains-duplicate/description/)
+
+**Example 1**:
+Input: nums = [1,2,3,1]
+Output: true
+
+**Example 2**:
+Input: nums = [1,2,3,4]
+Output: false
+
+### решение(мое,оно же идеально за n*logn )
+```c++
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        int size = nums.size();
+//здесь многие авторы не создаю новый массив,но я считаю,что функции
+//проверки не должны изменять исходный массив 
+        vector<int> res(nums);
+        sort(res.begin(),res.end());
+        for(int i = 0;i<size-1;++i){
+            if(res[i] == res[i+1]){return true;}
+        }
+        return false;
+    }
+};
+```
+</details>
+
+## 1299. Replace Elements with Greatest Element on Right Side
+```yaml
+Задача : Перезаписать все элементы на максимальный среди тех,что справа от него
+Решение : идем с конца,запоминаем максимум
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 1299](https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/description/)
+
+**Example 1**:
+Input: arr = [17,18,5,4,6,1]
+Output: [18,6,6,6,1,-1]
+17 - больший справа 18
+18 - больший справа 6 и тд
+
+### решение(мое,оно же идеальное за n)
+```c++
+class Solution {
+public:
+    vector<int> replaceElements(vector<int>& arr) {
+        int max = -1,tmp;
+        int size = arr.size();
+        for(int i = size-1;i >=0 ;--i){
+            tmp = arr[i];
+            arr[i] = max;
+            max = (tmp > max) ? tmp : max;
+        }
+        return arr;
+    }
+};
+```
+</details>
+
+## 1929. Concatenation of Array
+```yaml
+Задача : Вернуть массив ,как два исходных массива
+Решение : идем линейным циклом,всё
+```
+<details>
+<summary><b>развернуть</b></summary>
+
+[Задача 1929](https://leetcode.com/problems/concatenation-of-array/description//)
+
+**Example 1**:
+Input: nums = [1,2,1]
+Output: [1,2,1,1,2,1]
+
+### решение(мое,оно же идеальное за n)
+```c++
+class Solution {
+public:
+    vector<int> getConcatenation(vector<int>& nums) {
+        int size = nums.size();
+        vector<int> res(size*2);
+        for(int i = 0;i<size;++i){
+            res[i] = nums[i];
+            res[i+size] = nums[i];
+        }
+        return res;
     }
 };
 ```
