@@ -1,8 +1,6 @@
 # Полезные материалы 
 
-- [PYTHON](PYTHON/python.md)
-
-- [SQL](SQL/sql.md)
+- [LEETCODE](LEETCODE/leetcode.md)
 
 - [C++](CPP/cpp.md)
 
